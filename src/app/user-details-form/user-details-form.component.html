@@ -1,7 +1,7 @@
 <div class="form-container">
     <form [formGroup]="premiumCalculatorForm" (ngSubmit)="onSubmit()">
 
-        <!-- Full Name -->
+        <!-- Full name -->
         <div class="form-group">
             <label for="userFullName">Full Name</label>
             <input id="userFullName" formControlName="userFullName" type="text" />
@@ -12,7 +12,7 @@
 
         </div>
 
-        <!-- Date of Birth -->
+        <!-- Date of birth -->
         <div class="form-group">
             <label for="dateOfBirth">Date of Birth</label>
             <input id="dateOfBirth" formControlName="userDob" type="date" (change)="onDobChange($event)" />
@@ -24,20 +24,20 @@
             }
         </div>
 
-        <!-- Age Next Birthday (calculated via signal) -->
+        <!-- Age as per birthday -->
         <div class="form-group">
             <label>Age Next Birthday</label>
             <input type="number" [value]="userAgeComputed()" readonly />
         </div>
 
-        <!-- Usual Occupation -->
+        <!-- Usser occupation -->
         <div class="form-group">
-            <label for="usualOccupation">Usual Occupation</label>
-            <select id="usualOccupation" formControlName="userOccupation" (change)="onOccupationChange($event)">
+            <label for="userOccupation">User Occupation</label>
+            <select id="userOccupation" formControlName="userOccupation" (change)="onOccupationChange($event)">
                 <option value="">Select Occupation</option>
                 @for(occupation of occupations; track $index)
                 {
-                <option [value]="occupation.label">{{ occupation.label }} - {{ occupation.category }}
+                <option [value]="occupation.value">{{ occupation.text }}
                 </option>
                 }
             </select>
@@ -49,7 +49,7 @@
             }
         </div>
 
-        <!-- Death Sum Insured -->
+        <!-- Death sum insured -->
         <div class="form-group">
             <label for="deathSumInsured">Death – Sum Insured</label>
             <input id="deathSumInsured" formControlName="userDeathSumInsured" type="number" />
@@ -60,6 +60,15 @@
             </div>
             }
         </div>
-        <button type="submit" [disabled]="premiumCalculatorForm.invalid">Submit</button>
+
+        <!-- Monthly premium -->
+        @if(monthlyPremiumComputed())
+        {
+        <div class="form-group">
+            <label>Monthly Premium</label>
+            <input type="text" [value]="monthlyPremiumComputed()" readonly />
+        </div>
+        }
+        <button type="submit" [disabled]="!premiumCalculatorForm.valid">Submit</button>
     </form>
 </div>

@@ -1,6 +1,6 @@
 import { Occupation } from "./Occupation";
 
-export const OCCUPATION_RATING: Record<Occupation['category'], number> = {
+export const OCCUPATION_RATING: Record<Occupation['value'], number> = {
   'Professional': 1.5,
   'White Collar': 2.25,
   'Light Manual': 11.5,

@@ -26,6 +26,9 @@ export class UserDetailsForm {
     userDeathSumInsured: [null, [Validators.required, Validators.min(1)]],
   });  
 
+  selectedUserOccupationSignal = toSignal(this.premiumCalculatorForm.get('userOccupation')!.valueChanges, { initialValue: '' });
+  deathSumInsuredSignal = toSignal(this.premiumCalculatorForm.get('userDeathSumInsured')!.valueChanges, { initialValue: null });
+
   dobSignal = signal<Date | null>(null);
 
   userAgeComputed = computed(() => {
@@ -44,6 +47,22 @@ export class UserDetailsForm {
     }
 
     return age + 1;
+  });
+
+  monthlyPremiumComputed = computed(() => {
+    const userDeathSumInsured = this.deathSumInsuredSignal();
+    const selectedUserOccupation = this.selectedUserOccupationSignal();
+    const age = this.userAgeComputed();
+
+    if (!userDeathSumInsured || !selectedUserOccupation || !age) return null;
+
+    const occupation = this.occupations.find(o => o.value === selectedUserOccupation);
+    if (!occupation) return null;
+
+    const ratingFactor = this.occupationRating[occupation.value];
+
+    const premium = (userDeathSumInsured * ratingFactor * age) / 1000 * 12;
+    return premium.toFixed(2);
   });
 
   get form() {

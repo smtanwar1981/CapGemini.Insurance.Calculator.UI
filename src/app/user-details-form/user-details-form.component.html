@@ -1,0 +1,65 @@
+<div class="form-container">
+    <form [formGroup]="premiumCalculatorForm" (ngSubmit)="onSubmit()">
+
+        <!-- Full Name -->
+        <div class="form-group">
+            <label for="userFullName">Full Name</label>
+            <input id="userFullName" formControlName="userFullName" type="text" />
+            @if (form.userFullName.touched && form.userFullName.invalid)
+            {
+            <div class="error">Name is required.</div>
+            }
+
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="form-group">
+            <label for="dateOfBirth">Date of Birth</label>
+            <input id="dateOfBirth" formControlName="userDob" type="date" (change)="onDobChange($event)" />
+            @if(form.userDob.touched && form.userDob.invalid)
+            {
+            <div class="error">
+                Date of Birth is required.
+            </div>
+            }
+        </div>
+
+        <!-- Age Next Birthday (calculated via signal) -->
+        <div class="form-group">
+            <label>Age Next Birthday</label>
+            <input type="number" [value]="userAgeComputed()" readonly />
+        </div>
+
+        <!-- Usual Occupation -->
+        <div class="form-group">
+            <label for="usualOccupation">Usual Occupation</label>
+            <select id="usualOccupation" formControlName="userOccupation" (change)="onOccupationChange($event)">
+                <option value="">Select Occupation</option>
+                @for(occupation of occupations; track $index)
+                {
+                <option [value]="occupation.label">{{ occupation.label }} - {{ occupation.category }}
+                </option>
+                }
+            </select>
+            @if(form.userOccupation.touched && form.userOccupation.invalid)
+            {
+            <div class="error">
+                Please select an occupation.
+            </div>
+            }
+        </div>
+
+        <!-- Death Sum Insured -->
+        <div class="form-group">
+            <label for="deathSumInsured">Death – Sum Insured</label>
+            <input id="deathSumInsured" formControlName="userDeathSumInsured" type="number" />
+            @if(form.userDeathSumInsured.touched && form.userDeathSumInsured.invalid)
+            {
+            <div class="error">
+                Sum Insured is required.
+            </div>
+            }
+        </div>
+        <button type="submit" [disabled]="premiumCalculatorForm.invalid">Submit</button>
+    </form>
+</div>

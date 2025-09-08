@@ -69,6 +69,6 @@
             <input type="text" [value]="monthlyPremiumComputed()" readonly />
         </div>
         }
-        <button type="submit" [disabled]="!premiumCalculatorForm.valid">Submit</button>
+        <button type="submit" [disabled]="premiumCalculatorForm.invalid">Submit</button>
     </form>
 </div>

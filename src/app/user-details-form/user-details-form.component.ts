@@ -20,7 +20,6 @@ export class UserDetailsForm {
 
   premiumCalculatorForm = this.fb.group({
     userFullName: ['', Validators.required],
-    userAgeByNextBirthday: [null, [Validators.required, Validators.min(1), Validators.max(120)]],
     userDob: [null, Validators.required],
     userOccupation: ['', Validators.required],
     userDeathSumInsured: [null, [Validators.required, Validators.min(1)]],
@@ -36,17 +35,15 @@ export class UserDetailsForm {
     if (!dobValue) return null;
 
     const today = new Date();
-    let age = today.getFullYear() - dobValue.getFullYear();
+    let userAge = today.getFullYear() - dobValue.getFullYear();
 
     const isBirthdayGone =
       today.getMonth() > dobValue.getMonth() ||
       (today.getMonth() === dobValue.getMonth() && today.getDate() >= dobValue.getDate());
 
-    if (!isBirthdayGone) {
-      age -= 1;
-    }
+    if (!isBirthdayGone) userAge -= 1;
 
-    return age + 1;
+    return userAge + 1;
   });
 
   monthlyPremiumComputed = computed(() => {
@@ -59,9 +56,9 @@ export class UserDetailsForm {
     const occupation = this.occupations.find(o => o.value === selectedUserOccupation);
     if (!occupation) return null;
 
-    const ratingFactor = this.occupationRating[occupation.value];
+    const rating = this.occupationRating[occupation.value];
 
-    const premium = (userDeathSumInsured * ratingFactor * age) / 1000 * 12;
+    const premium = (userDeathSumInsured * rating * age) / 1000 * 12;
     return premium.toFixed(2);
   });
 

@@ -59,7 +59,7 @@ export class UserDetailsForm {
     const rating = this.occupationRating[occupation.value];
 
     const premium = (userDeathSumInsured * rating * age) / 1000 * 12;
-    return premium.toFixed(2);
+    return premium > 0 ? premium.toFixed(2) : 0.0;
   });
 
   get form() {

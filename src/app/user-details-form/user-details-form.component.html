@@ -61,14 +61,11 @@
             }
         </div>
 
-        <!-- Monthly premium -->
-        @if(monthlyPremiumComputed())
-        {
+        <!-- Monthly premium -->        
         <div class="form-group">
             <label>Monthly Premium</label>
             <input type="text" [value]="monthlyPremiumComputed()" readonly />
         </div>
-        }
         <button type="submit" [disabled]="premiumCalculatorForm.invalid">Submit</button>
     </form>
 </div>
